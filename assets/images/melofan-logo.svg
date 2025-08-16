@@ -1,0 +1,15 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- MeloFan Logo - Musical Note Style -->
+  <rect width="400" height="400" fill="#F8F9FA"/>
+  
+  <!-- Main "M" Shape -->
+  <path d="M80 120L80 320L110 320L110 180L140 240L170 180L170 320L200 320L200 120L160 120L140 180L120 120L80 120Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="8" stroke-linejoin="round"/>
+  
+  <!-- Musical Note Extension -->
+  <path d="M220 140L320 140L320 170L280 170L280 280C280 295 270 305 255 305C240 305 230 295 230 280C230 265 240 255 255 255C265 255 275 260 280 270L280 170L320 170L320 200L350 200L350 140L320 140" fill="#1a1a1a"/>
+  
+  <!-- Decorative Elements -->
+  <circle cx="340" cy="120" r="8" fill="#6B73FF"/>
+  <circle cx="360" cy="140" r="6" fill="#6B73FF"/>
+  <circle cx="350" cy="160" r="4" fill="#6B73FF"/>
+</svg>

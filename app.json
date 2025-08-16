@@ -1,38 +1,39 @@
 {
   "expo": {
-    "name": "abstraxion-expo-demo",
-    "slug": "abstraxion-expo-demo",
+    "name": "MeloFan Leaderboard",
+    "slug": "melofan-leaderboard",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "abstraxion-expo-demo",
+    "scheme": "melofan",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
+    "newArchEnabled": false,
+    "description": "Privacy-preserving music fan verification and leaderboard app built on XION blockchain with zkTLS proofs",
+    "platforms": ["ios", "android"],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.abstraxion-expo-demo"
+      "bundleIdentifier": "com.melofan.leaderboard"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#6B73FF"
       },
-      "package": "com.anonymous.abstraxionexpodemo"
+      "package": "com.melofan.leaderboard"
+    },
+    "web": {
+      "bundler": "metro"
     },
     "plugins": [
-      "expo-router",
       [
         "expo-splash-screen",
         {
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#F8F9FA"
         }
       ]
-    ],
-    "experiments": {
-      "typedRoutes": true
-    }
+    ]
   }
 }
