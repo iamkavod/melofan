@@ -8,6 +8,50 @@ Make sure you have these installed:
 - **Node.js** (v18+)
 - **Expo CLI**: `npm install -g @expo/cli`
 - **Expo Go app** on your phone
+- **XION Wallet** (see wallet setup below)
+
+## 👛 Wallet Setup for XION
+
+XION supports multiple wallet options. Choose the one that works best for you:
+
+### Option 1: Keplr Wallet (Recommended)
+**Best for:** Cosmos ecosystem users, full DeFi features
+
+1. **Install Keplr**:
+   - Browser: Visit [keplr.app](https://www.keplr.app) and install extension
+   - Mobile: Download Keplr from App Store/Play Store
+
+2. **Add XION Network**:
+   - Open Keplr → Click menu (3 lines) → "Manage Chain Visibility"
+   - Search for "XION" and enable it
+   - Visit: [wallet.keplr.app/chains/xion](https://wallet.keplr.app/chains/xion)
+
+3. **Get Your Address**:
+   - Select XION network in Keplr
+   - Copy your XION wallet address (starts with `xion1...`)
+
+### Option 2: MetaMask + XION
+**Best for:** Ethereum users, familiar MetaMask interface
+
+1. **Install MetaMask**: Visit [metamask.io](https://metamask.io)
+2. **Add XION Network**:
+   - Network Name: `XION Testnet`
+   - RPC URL: `https://rpc.xion-testnet-2.burnt.com:443`
+   - Chain ID: `xion-testnet-2`
+   - Currency: `XION`
+
+### Option 3: Abstraxion (XION's Native)
+**Best for:** New users, gasless transactions, social login
+
+- **Social Login**: Connect with Google, Twitter, etc.
+- **Email**: Use email address for wallet creation
+- **Passkey**: Use device biometrics
+- **No seed phrases required!**
+
+### Option 4: Mobile Wallets
+- **Cosmostation**: Full Cosmos support
+- **Leap Wallet**: User-friendly interface
+- **Trust Wallet**: Multi-chain support
 
 ## 🏃‍♂️ Quick Setup (2 minutes)
 
@@ -33,20 +77,55 @@ EXPO_PUBLIC_RECLAIM_APP_SECRET=your_reclaim_app_secret
 
 ### 3. Start the App
 ```bash
+# Start Expo development server
 npm start
+
+# Or start with cache cleared
+npm start -- --clear
+
+# For web development
+npm start -- --web
 ```
 
-### 4. Test on Your Phone
+### 4. Run on Different Platforms
+
+#### Mobile (Recommended)
 1. Install **Expo Go** from App Store/Play Store
 2. Scan the QR code from terminal
 3. App should load with MeloFan branding
 
+#### iOS Simulator (macOS only)
+```bash
+npm run ios
+```
+
+#### Android Emulator
+```bash
+npm run android
+```
+
+#### Web Browser (Development only)
+- Press `w` in terminal after running `npm start`
+- Or visit `http://localhost:8081` in browser
+
 ## 🧪 Testing Features
 
-### Authentication Test
-- ✅ Open app → should show MeloFan login screen
-- ✅ Tap "Connect with XION" → should open authentication modal
-- ✅ Complete authentication → should navigate to main app
+### Wallet Connection Test
+1. **Open MeloFan App** → Should show login screen
+2. **Tap "Connect with XION"** → Authentication modal opens
+3. **Choose Connection Method**:
+   - **Keplr**: Browser extension connects automatically
+   - **MetaMask**: Prompts for network switch to XION
+   - **Abstraxion**: Choose social login/email/passkey
+   - **Mobile**: Deep links to wallet app
+4. **Authorize Connection** → App requests wallet permissions
+5. **Success** → Navigate to main app with wallet connected
+
+### Authentication Flow Troubleshooting
+- **Modal won't open?** Check wallet extension is installed
+- **Connection fails?** Ensure correct network (XION testnet)
+- **No wallet detected?** Try refreshing app or different wallet
+- **Abstraxion issues?** Check internet connection for social login
 
 ### UI Navigation Test
 - ✅ Check "Leaderboard" tab → should show empty leaderboard
@@ -58,6 +137,49 @@ npm start
 - ✅ Generate proof → should create zkTLS proof
 - ✅ Submit to blockchain → should interact with contracts
 
+## 💰 Get XION Testnet Tokens
+
+Before deploying contracts or testing blockchain features, you need testnet tokens:
+
+### Step 1: Get Your Wallet Address
+- **Keplr**: Select XION network → Copy address (starts with `xion1...`)
+- **MetaMask**: Make sure XION network is selected → Copy address
+- **Abstraxion**: Address shown in app after connecting
+- **Mobile Wallets**: Switch to XION network → Copy address
+
+### Step 2: Request Testnet Tokens
+
+#### Option A: XION Testnet Faucet
+1. Visit: **https://faucet.burnt.com**
+2. Connect your wallet or paste wallet address
+3. Complete captcha/verification
+4. Request testnet XION tokens
+5. Wait 30-60 seconds for tokens to arrive
+
+#### Option B: Discord Faucet
+1. Join XION Discord: **https://discord.gg/burnt**
+2. Go to `#testnet-faucet` channel
+3. Use command: `!faucet your_wallet_address`
+4. Receive testnet tokens
+
+### Step 3: Verify Token Balance
+
+#### In Wallet
+- **Keplr**: Check XION balance in dashboard
+- **MetaMask**: Should show XION tokens
+- **Mobile**: Refresh wallet to see balance
+
+#### Using CLI (Advanced)
+```bash
+xiond query bank balances your_wallet_address --node https://rpc.xion-testnet-2.burnt.com:443
+```
+
+### Troubleshooting Token Requests
+- **Faucet not working?** Try Discord method
+- **No tokens received?** Check wallet address format
+- **Wrong network?** Ensure you're on XION testnet
+- **Still issues?** Ask in Discord `#testnet-support`
+
 ## 🔧 Contract Deployment (Optional)
 
 For full blockchain functionality:
@@ -66,6 +188,7 @@ For full blockchain functionality:
 - **XION CLI** (`xiond`)
 - **Docker Desktop**
 - **Rust toolchain**
+- **Testnet XION tokens** (see above section)
 
 ### Deploy Contracts
 ```bash

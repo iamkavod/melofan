@@ -7,6 +7,8 @@ declare module '@env' {
   export const SPOTIFY_CLIENT_SECRET: string;
   export const SPOTIFY_REDIRECT_URI: string;
   export const TICKETMASTER_API_KEY: string;
+  export const TICKETMASTER_CLIENT_SECRET: string;
+  export const TICKETMASTER_REDIRECT_URI: string;
   export const TICKETMASTER_BASE_URL: string;
   export const RECLAIM_APP_ID: string;
   export const RECLAIM_APP_SECRET: string;

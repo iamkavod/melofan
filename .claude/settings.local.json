@@ -3,10 +3,19 @@
     "allow": [
       "Bash(npm install:*)",
       "Bash(npm start:*)",
-      "Bash(npx expo:*)"
+      "Bash(npx expo:*)",
+      "WebSearch",
+      "WebFetch(domain:docs.burnt.com)",
+      "Bash(docker run:*)",
+      "Bash(winpty docker run -it --rm burntnetwork/xion:latest xion keys add deployer)",
+      "WebFetch(domain:faucet.xion.burnt.com)",
+      "Bash(cargo build:*)"
     ],
     "deny": [],
     "ask": [],
-    "defaultMode": "acceptEdits"
+    "defaultMode": "acceptEdits",
+    "additionalDirectories": [
+      "C:\\c\\Users\\iamkavod\\documents\\projects\\app\\melofan\\contracts"
+    ]
   }
 }

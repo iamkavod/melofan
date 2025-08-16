@@ -8,8 +8,9 @@ Before starting, ensure you have these tools installed:
 
 ### 1. Install XION CLI
 ```bash
-# Download and install xiond from XION documentation
+# Download and install xion CLI from XION documentation
 # Visit: https://docs.xion.burnt.com/develop/get-started/installation
+# Note: Command is 'xion' not 'xiond'
 ```
 
 ### 2. Install Docker Desktop
@@ -35,13 +36,13 @@ npm install
 
 ### Create a deployer key:
 ```bash
-xiond keys add deployer
+xion keys add deployer
 ```
 
 ### Get testnet tokens:
-1. Note your address: `xiond keys show deployer -a`
+1. Note your address: `xion keys show deployer -a`
 2. Get tokens from XION faucet (Discord or faucet website)
-3. Verify balance: `xiond query bank balances $(xiond keys show deployer -a) --node https://rpc.testnet.xion.burnt.com`
+3. Verify balance: `xion query bank balances $(xion keys show deployer -a) --node https://rpc.xion-testnet-2.burnt.com:443`
 
 ## Step 2: Configure Environment Variables
 
@@ -169,9 +170,9 @@ npm run android  # Android emulator
 
 ### Query Leaderboard (CLI)
 ```bash
-xiond query wasm contract-state smart $LEADERBOARD_ADDRESS \
+xion query wasm contract-state smart $LEADERBOARD_ADDRESS \
   '{"leaderboard":{"limit":10}}' \
-  --node https://rpc.testnet.xion.burnt.com
+  --node https://rpc.xion-testnet-2.burnt.com:443
 ```
 
 ### Submit Proof (via app)
@@ -179,8 +180,8 @@ The app automatically handles contract interactions, but you can verify transact
 
 ```bash
 # Check recent transactions
-xiond query txs --events 'wasm._contract_address=$LEADERBOARD_ADDRESS' \
-  --node https://rpc.testnet.xion.burnt.com
+xion query txs --events 'wasm._contract_address=$LEADERBOARD_ADDRESS' \
+  --node https://rpc.xion-testnet-2.burnt.com:443
 ```
 
 ## Troubleshooting
@@ -189,7 +190,7 @@ xiond query txs --events 'wasm._contract_address=$LEADERBOARD_ADDRESS' \
 
 **"Code ID not found":**
 - Check if contracts were stored successfully
-- Verify xiond is connected to testnet
+- Verify xion CLI is connected to testnet
 - Ensure sufficient gas fees
 
 **"Failed to instantiate":**
